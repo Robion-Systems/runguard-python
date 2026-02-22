@@ -22,7 +22,7 @@ except Exception as err:
     raise
 ```
 
-- **`init(api_key=..., base_url=None)`** – Configure once at startup. `base_url` defaults to `https://api.runguard.io`.
+- **`init(api_key=..., base_url=None)`** – Configure once at startup. `base_url` defaults to `https://api.runguard.ai`.
 - **`capture(error, service=None, env=None, metadata=None)`** – Build payload from the error and send. Returns `True` if sent, `False` otherwise. Never raises.
 - **`capture_sync(error, ...)`** – Fire-and-forget; never raises.
 

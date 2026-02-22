@@ -8,7 +8,7 @@ import urllib.error
 import json
 from typing import Any
 
-_DEFAULT_BASE_URL = "https://api.runguard.io"
+_DEFAULT_BASE_URL = "https://api.runguard.ai"
 
 _global_api_key: str | None = None
 _global_base_url: str | None = None
