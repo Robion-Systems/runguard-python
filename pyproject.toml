@@ -36,7 +36,8 @@ dev = [
 
 [project.urls]
 Homepage = "https://runguard.ai"
-Repository = "https://github.com/runguard/runguard"
+Repository = "https://github.com/Robion-Systems/runguard-python"
+"Bug Tracker" = "https://github.com/Robion-Systems/runguard-python/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]

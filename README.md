@@ -2,6 +2,19 @@
 
 Capture runtime errors and send them to RunGuard. Graceful: never raises, never blocks longer than the configured timeout (default 3 s).
 
+> **Read-only mirror.** This repo is a snapshot of the SDK source published
+> to [PyPI as `runguard-sdk`](https://pypi.org/project/runguard-sdk/).
+> Pull requests cannot be merged here — please open an issue describing
+> the problem or change, and we'll work it back into the upstream source.
+> The SDK is developed in a private monorepo by [Robion Systems](https://github.com/Robion-Systems).
+
+## Prerequisites
+
+1. A RunGuard account — sign up at [runguard.ai](https://runguard.ai).
+2. Install the RunGuard GitHub App on your repos:
+   [github.com/apps/runguard-app](https://github.com/apps/runguard-app).
+3. Get an API key from the RunGuard dashboard.
+
 ## Install
 
 ```bash
