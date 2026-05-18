@@ -3,8 +3,8 @@ requires = ["setuptools>=61", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "runguard"
-version = "0.1.0"
+name = "runguard-sdk"
+version = "1.0.0"
 description = "RunGuard SDK – capture runtime errors and send them to RunGuard"
 readme = "README.md"
 requires-python = ">=3.9"
@@ -18,19 +18,34 @@ classifiers = [
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
 ]
 
-dependencies = [
-    "urllib3>=2.0",
-]
+# Zero runtime dependencies: the SDK uses only Python's standard library
+# (urllib.request, threading, asyncio, json, traceback). The pre-1.0 release
+# declared urllib3 as a runtime dep but never imported it; we removed it to
+# avoid the ~1.2MB install footprint and the false impression that the SDK
+# uses urllib3's connection pooling.
+dependencies = []
 
 [project.optional-dependencies]
 dev = [
     "pytest>=7.0",
+    "pytest-asyncio>=0.21",
 ]
+
+[project.urls]
+Homepage = "https://runguard.ai"
+Repository = "https://github.com/runguard/runguard"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+# Lets us write `async def test_*` without decorators.
+asyncio_mode = "auto"
+filterwarnings = [
+    # urllib produces a ResourceWarning on stdout occasionally in 3.12.
+    "ignore::ResourceWarning",
+]
