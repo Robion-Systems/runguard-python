@@ -9,7 +9,7 @@ description = "RunGuard SDK – capture runtime errors and send them to RunGuard
 readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "MIT" }
-authors = [{ name = "RunGuard" }]
+authors = [{ name = "Robion Systems BV", email = "info@robion-systems.com" }]
 keywords = ["runguard", "error-tracking", "runtime-errors", "production-monitoring"]
 classifiers = [
     "License :: OSI Approved :: MIT License",
