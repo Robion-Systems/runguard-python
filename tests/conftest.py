@@ -124,6 +124,16 @@ def _make_handler(state: _MockServerState) -> type[BaseHTTPRequestHandler]:
     return Handler
 
 
+class _DeepBacklogHTTPServer(ThreadingHTTPServer):
+    # The stdlib default request_queue_size (listen backlog) is 5. The
+    # thread-pool tests open 8+ connections at once; on a slow 2-core CI
+    # runner the accept loop can't drain fast enough, the backlog overflows,
+    # and Linux silently drops the excess SYN. The client kernel retries
+    # after ~1s — past the fixture's 1s SDK timeout — so a random capture()
+    # in the burst returns False.
+    request_queue_size = 32
+
+
 class MockServer:
     """Thin wrapper around HTTPServer-on-a-thread with a state knob."""
 
@@ -136,7 +146,7 @@ class MockServer:
         # ThreadingHTTPServer handles concurrent requests in worker threads —
         # required for the ASGI/acapture parallelism tests, which would
         # otherwise serialize on a single-threaded HTTPServer.
-        self._httpd = ThreadingHTTPServer(
+        self._httpd = _DeepBacklogHTTPServer(
             ("127.0.0.1", 0), _make_handler(self.state)
         )
         self.port = self._httpd.server_address[1]
